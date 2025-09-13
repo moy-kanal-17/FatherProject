@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arrow Quiz — Lokal</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- jsPDF + autotable (client-side PDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <main class="container" id="app">
+    <!-- Welcome / Language choose -->
+    <section id="welcome-screen" class="card center">
+      <h1 id="app-title">Arrow Quiz</h1>
+      <p id="app-desc" class="muted">Choose language and register to start the quiz.</p>
+
+      <div class="field">
+        <label for="langSelect">Language / Til / Язык</label>
+        <div class="lang-options">
+          <label class="lang-option"><input type="radio" name="lang" value="uz" checked> O'zbek (Latin)</label>
+          <label class="lang-option"><input type="radio" name="lang" value="ru"> Русский</label>
+        </div>
+      </div>
+
+      <form id="register-form" autocomplete="off" class="register-grid">
+        <div class="field">
+          <label id="label-firstname" for="firstName">First name</label>
+          <input id="firstName" name="firstName" required />
+        </div>
+        <div class="field">
+          <label id="label-lastname" for="lastName">Last name</label>
+          <input id="lastName" name="lastName" required />
+        </div>
+        <div class="field">
+          <label id="label-job" for="job">Job position</label>
+          <input id="job" name="job" required />
+        </div>
+        <div class="field">
+          <label for="duration">Quiz duration</label>
+          <select id="duration" name="duration">
+            <option value="1800">30 minutes</option>
+            <option value="900">15 minutes</option>
+            <option value="600">10 minutes</option>
+          </select>
+        </div>
+
+        <div class="actions form-actions">
+          <button id="startBtn" class="btn primary" type="submit">Start Quiz</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz-screen" class="hidden card">
+      <header class="quiz-header">
+        <div>
+          <div id="user-name" class="user-title"></div>
+          <div id="user-job" class="muted"></div>
+        </div>
+
+        <div class="right-side">
+          <div id="timer" class="timer">30:00</div>
+          <div id="progress-text" class="muted">Question 1 / 30</div>
+        </div>
+      </header>
+
+      <article id="question-area">
+        <!-- injected -->
+      </article>
+
+      <nav class="quiz-actions">
+        <button id="prevBtn" class="btn">Previous</button>
+        <button id="nextBtn" class="btn primary">Next</button>
+      </nav>
+
+      <div class="note muted small" id="note-autoend">When time expires the quiz ends automatically.</div>
+    </section>
+
+    <div class="result-circle">
+  <svg width="160" height="160">
+    <circle class="result-bg" cx="80" cy="80" r="70"></circle>
+    <circle class="result-progress" cx="80" cy="80" r="70"
+      stroke-dasharray="440"
+      stroke-dashoffset="440"></circle>
+  </svg>
+  <div class="result-text" id="result-percent">0%</div>
+</div>
+
+
+    <!-- Results -->
+    <section id="result-screen" class="hidden card center">
+      <h2 id="results-title">Result</h2>
+
+      <div id="result-summary" class="summary-card"></div>
+
+      <div class="report-actions">
+        <button id="downloadPdf" class="btn primary">Download PDF</button>
+        <button id="restartBtn" class="btn">Restart</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modules -->
+  <script type="module" src="scripts/i18n.js"></script>
+  <script type="module" src="scripts/questions.js"></script>
+  <script type="module" src="scripts/pdf.js"></script>
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
